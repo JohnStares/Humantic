@@ -1,0 +1,7 @@
+__pycache__
+.pytest_cache/
+src/humantic/__pycache__
+tests/__pycache__
+venv/
+main.py
+__init__.py 

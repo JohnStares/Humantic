@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "humamtic"
+version = "0.1.0"
+authors = [{name = "John Stares", email = "wisdom8achor24@gmail.com"}]
+requires-python = ">=3.8"
+maintainers = [{name = "John Stares", email = "wisdom8achor24@gmail.com"}]
+description = "A singleton validator for human names, age, emails"
+readme = "README.md"
+license = "MIT"
+keywords = ["validator", "humantic", "email-validator", "name-validator", "age-validator"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Programming Language :: Python",
+    "Operating System :: OS Independent"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=6.0"]
+
+[project.urls]
+Repository = "https://github.com/JohnStares/humantic.git"
+"Bug Tracker" = "https://github.com/JohnStares/humantic/issues"
+
