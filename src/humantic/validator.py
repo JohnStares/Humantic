@@ -96,6 +96,23 @@ class Humantic(_Humantic):
             
             self.unwanted_tlds.add(tlds)
 
+    def _strict_email_validation(self, email: str) -> bool:
+        """
+        This uses a well tested library to strictly validate email
+        
+        :param email: The email you want to validate
+        :type email: str
+        :return: A True if it passes else a False
+        :rtype: bool
+        """
+        from email_validator import validate_email, EmailNotValidError
+
+        try:
+            validate_email(email, strict=True)
+            return True
+        except EmailNotValidError:
+            return False
+        
     def add_disposable_domain(self, domains: List[str] | str) -> None:
         """
         Add disposable domains that will be validated against
@@ -441,6 +458,12 @@ class Humantic(_Humantic):
             result["message"] = f"{field_name} has an unusual domain extension"
             result["suggestions"].append("Double check that domain name")
             return result
+        
+        if self.setting["strict_email_check"]:
+            if not self._strict_email_validation(email=email):
+                result["message"] = f"{field_name} is Invalid"
+                result["suggestions"].append("Double check the email")
+                return result
         
         if self.setting["screen_unwanted_tlds"]:
             if tld in self.unwanted_tlds:
